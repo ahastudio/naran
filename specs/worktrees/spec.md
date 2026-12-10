@@ -209,6 +209,13 @@ Scenario 7: **Entries of a summary**
 - Then: the readable one is ready and the missing one is a failed entry with its path
 - Test: `turns_worktrees_into_entries` in `app/src/model/tests.rs`; inner level, not reachable through the window
 
+Scenario 8: **Reading a folder that is gone**
+
+- Given: a folder that does not exist, such as a deleted worktree that is selected
+- When: its changes or history are read
+- Then: no Git process runs and the failure is the missing-folder error instead of Git's own words
+- Test: `a_folder_that_is_gone_is_told_without_running_git` in `core/tests/failures.rs`
+
 ## Functional Requirements (mandatory)
 
 - FR-1: A repository with other worktrees shows a toggle with their number; one without shows none.
@@ -218,7 +225,7 @@ Scenario 7: **Entries of a summary**
 - FR-5: Up and Down pass through the rows on screen only.
 - FR-6: Folding a repository selects it when one of its worktrees was selected.
 - FR-7: A change inside a worktree folder or in its Git entries reads its repository again.
-- FR-8: A worktree whose folder is gone is shown as a problem.
+- FR-8: A worktree whose folder is gone is shown as a problem, and reading it fails with the missing-folder error.
 - FR-9: Naran never creates, removes, locks or prunes a worktree.
 
 ## Constraints (mandatory)

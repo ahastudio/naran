@@ -136,7 +136,8 @@ The file is `app/src/model.rs`.
 
 **Red:** Write core tests: `parses_the_porcelain_list` in `core/src/worktree.rs`, which runs on fixed text, and `lists_the_other_worktrees_of_a_repository`, `a_linked_worktree_lists_the_main_one_and_not_itself`, `a_repository_without_other_worktrees_has_an_empty_list` and `a_worktree_whose_folder_is_gone_is_listed_with_an_error` in `core/tests/summarize.rs`, which run on real repositories.
 `a_failed_listing_leaves_the_list_empty` in `core/src/worktree.rs` runs on a folder that is not a repository.
-They cover User Story 4 scenarios 1 to 6.
+`a_folder_that_is_gone_is_told_without_running_git` in `core/tests/failures.rs` runs on a folder that does not exist.
+They cover User Story 4 scenarios 1 to 6 and 8.
 
 **Green:** This is the innermost step, so no stub is left: the last stub is replaced and the Step 0 tests pass.
 The core library runs the list command, parses path and flags, leaves out the bare entry and the folder itself, and summarizes every other worktree.

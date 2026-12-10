@@ -41,6 +41,19 @@ fn a_commit_that_does_not_exist_is_an_error() {
 }
 
 #[test]
+fn a_folder_that_is_gone_is_told_without_running_git() {
+    let directory = tempfile::tempdir().unwrap();
+    let gone = directory.path().join("gone");
+
+    let error = naran_core::changes(&gone).unwrap_err();
+
+    assert!(
+        matches!(error, Error::InvalidArgument { message } if message == naran_core::MISSING_FOLDER)
+    );
+    assert!(naran_core::history(&gone, 5, naran_core::Refs::ALL).is_err());
+}
+
+#[test]
 fn reading_outside_a_repository_is_an_error() {
     let directory = tempfile::tempdir().unwrap();
     let path = directory.path();

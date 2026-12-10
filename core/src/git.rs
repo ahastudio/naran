@@ -110,6 +110,12 @@ struct Invocation<'a> {
 }
 
 fn run_raw(repository: &Path, arguments: &[&str], options: &Options) -> Result<Vec<u8>, Error> {
+    // Git's own "cannot change to" error says nothing a person can act on.
+    if !repository.is_dir() {
+        return Err(Error::InvalidArgument {
+            message: crate::worktree::MISSING_FOLDER.to_string(),
+        });
+    }
     let invocation = Invocation {
         program: "git",
         repository,

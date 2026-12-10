@@ -61,6 +61,7 @@ none
 | A missing folder is told by `MISSING_FOLDER` of the core and shown as "Missing"; a worktree row is named by its folder, a failed repository by its path | The long error pushed the name out of the row; a repository that cannot be read keeps its path and Git's words because the user registered it by path |
 | A worktree row has its own bottom line, drawn by the frame, not by the row | The row's border color follows its state and is transparent when clean, so the row ran into the repository below it |
 | Rows without worktrees keep an empty toggle column when another row has worktrees | Names and states of all rows line up |
+| `git::run_raw` refuses a folder that is gone with `MISSING_FOLDER` before running Git | A selected missing worktree read its history and status and showed Git's `cannot change to` error in both panes |
 
 ## Issues Encountered
 

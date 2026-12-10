@@ -93,7 +93,7 @@ fn reports_an_error_for_a_missing_repository() {
     let error =
         ops::stash_apply(std::path::Path::new("/definitely/not/here"), "stash@{0}").unwrap_err();
 
-    assert!(matches!(error, Error::Command { .. } | Error::Spawn { .. }));
+    assert!(matches!(error, Error::InvalidArgument { .. }));
 }
 
 #[test]

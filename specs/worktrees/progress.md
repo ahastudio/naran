@@ -86,6 +86,7 @@
 | `a_linked_worktree_lists_the_main_one_and_not_itself` | the linked worktree summarized | the main folder listed once | passed | ✅ |
 | `a_repository_without_other_worktrees_has_an_empty_list` | single worktree | empty list | passed | ✅ |
 | `a_worktree_whose_folder_is_gone_is_listed_with_an_error` | linked folder deleted | prunable and an error summary | passed | ✅ |
+| `a_folder_that_is_gone_is_told_without_running_git` | reads of a folder that does not exist | the missing-folder error, no Git process | passed | ✅ |
 
 ## Error Log
 
