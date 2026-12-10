@@ -6,8 +6,8 @@ idiomatic_version_file_enable_tools = ["rust"]
 rust = "1.99.1"
 
 [tasks.check]
-description = "Everything that must pass: formatting, lints, docs, coding guide rules, feature specs, tests and coverage"
-depends = ["format", "lint", "docs", "quality", "python", "specs", "coverage"]
+description = "Everything that must pass: formatting, lints, docs, coding guide rules, feature specs, tests, coverage and the dependency audit"
+depends = ["format", "lint", "docs", "quality", "python", "specs", "coverage", "audit"]
 
 [tasks.format]
 description = "Fails when a file is not formatted with rustfmt"

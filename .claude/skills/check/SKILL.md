@@ -1,6 +1,6 @@
 ---
 name: check
-description: Verify a change to Naran end to end before calling it done. Runs the full check (format, lint, docs, quality rules, Python rules, specs, 100% coverage), the audit, and then reviews the change against the specs and the repository rules. Use after any code or spec change, or when asked to verify, check or review the work.
+description: Verify a change to Naran end to end before calling it done. Runs the full check (format, lint, docs, quality rules, Python rules, specs, 100% coverage, the dependency audit), and then reviews the change against the specs and the repository rules. Use after any code or spec change, or when asked to verify, check or review the work.
 ---
 
 # Check
@@ -9,8 +9,8 @@ A change is done only when everything below passes and the report says so with r
 
 ## 1. Run everything
 
-1. `mise run check` runs `format`, `lint`, `docs`, `quality`, `python`, `specs` and `coverage` in parallel. It must end without `ERROR`.
-2. `mise run audit` checks the dependencies against the RustSec advisories. Run it when `Cargo.toml` or `Cargo.lock` changed.
+1. `mise run check` runs `format`, `lint`, `docs`, `quality`, `python`, `specs`, `coverage` and `audit` in parallel. It must end without `ERROR`.
+2. `audit` checks `Cargo.lock` against the RustSec advisories on every run, because new advisories appear without any change here. It needs the network.
 3. When something fails, run that task alone to read its output: `mise run <task>`.
 
 | Task | A failure usually means |
@@ -21,6 +21,7 @@ A change is done only when everything below passes and the report says so with r
 | `quality` | A function over 20 lines or five statements, more than three parameters, a `bool` parameter, a condition over more than one line, two parameters of one type in a row, a file over 300 lines, or `unwrap`, `expect`, `panic`, printing or `unsafe` outside tests |
 | `python` | A script function over five lines of code |
 | `specs` | A spec folder strays from the templates, a scenario has no `Test:` line or names a test that does not exist, a test is in no plan step, results are incomplete or out of plan order, or a banned word is used (`backfill`, `written afterward`, `after the fact`, `not run`; note that "not running" contains "not run") |
+| `audit` | A dependency has a vulnerability. Update it (`cargo update -p <crate>`); warnings that are allowed do not fail |
 | `coverage` | A line, function or region no test runs. The output lists the file and position; add a test that reaches it, or remove the code. Error branches of `?` need a test that makes the call fail |
 
 Do not weaken a check, skip it or add an `allow` to get past it.
