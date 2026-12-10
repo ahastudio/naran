@@ -202,6 +202,7 @@ fn picked_paths(workspace: &Workspace) -> Vec<String> {
 mod commit_history_acceptance;
 mod diff_viewing_acceptance;
 mod diff_viewing_files_acceptance;
+mod file_menu_acceptance;
 mod group_order_acceptance;
 mod groups_and_repositories_acceptance;
 mod layout_acceptance;

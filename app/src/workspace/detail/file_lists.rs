@@ -4,12 +4,13 @@
 use std::ops::Range;
 
 use gpui::{
-    AnyElement, Context, Div, SharedString, Stateful, UniformList, div, prelude::*, px,
-    uniform_list,
+    AnyElement, Context, Div, MouseButton, SharedString, Stateful, UniformList, div, prelude::*,
+    px, uniform_list,
 };
 use naran_core::{Change, Staging};
 
 use super::super::Workspace;
+use super::super::menu::{MenuTarget, open_menu_listener};
 use super::file_rows::{FileRow, file_row_button, file_row_frame, list_frame, side_name};
 use super::loaded::Detail;
 use crate::model::FileState;
@@ -140,7 +141,21 @@ impl Workspace {
         let (path, staging) = (row.file.path.as_str(), row.file.staging);
         let background = self.is_highlighted(path, staging).then_some(theme.selected);
         let dragged = self.dragged_with(path, staging);
-        file_row_frame(background).child(file_row_button(row, dragged, theme, cx))
+        let frame = file_row_frame(background).child(file_row_button(row, dragged, theme, cx));
+        self.with_file_menu(frame, path, cx)
+    }
+
+    /// A press of the right button on a row opens the menu of its file.
+    pub(super) fn with_file_menu<E: InteractiveElement + IntoElement>(
+        &self,
+        row: E,
+        path: &str,
+        cx: &mut Context<Self>,
+    ) -> E {
+        row.when_some(self.selection.repository.as_ref(), |row, root| {
+            let target = MenuTarget::File(root.join(path));
+            row.on_mouse_down(MouseButton::Right, open_menu_listener(target, cx))
+        })
     }
 
     fn is_highlighted(&self, path: &str, staging: Staging) -> bool {

@@ -1,5 +1,5 @@
-//! The small menu opened by pressing the right button on a group or a
-//! repository.
+//! The small menu opened by pressing the right button on a group, a
+//! repository or a file.
 
 use std::path::{Path, PathBuf};
 
@@ -17,10 +17,11 @@ use crate::theme::Theme;
 pub(super) enum MenuTarget {
     Group(String),
     Repository(PathBuf),
+    File(PathBuf),
 }
 
-/// The small menu opened by pressing the right button on a group or a
-/// repository.
+/// The small menu opened by pressing the right button on a group, a
+/// repository or a file.
 #[derive(Debug, Clone)]
 pub(super) struct ContextMenu {
     pub(super) target: MenuTarget,
@@ -70,8 +71,8 @@ impl Workspace {
         cx.notify();
     }
 
-    /// The right-button menu of a group: a transparent cover that closes it
-    /// when pressed, and the two choices on top.
+    /// The right-button menu: a transparent cover that closes it when pressed,
+    /// and the choices of its target on top.
     pub(super) fn render_group_menu(
         &self,
         theme: &Theme,
@@ -86,6 +87,7 @@ impl Workspace {
         match target {
             MenuTarget::Group(name) => group_menu_items(name, theme, cx),
             MenuTarget::Repository(path) => repository_menu_items(path, theme, cx),
+            MenuTarget::File(path) => file_menu_items(path, theme, cx),
         }
     }
 
@@ -176,6 +178,14 @@ fn repository_menu_items(
         reveal_item.into_any_element(),
         remove_item.into_any_element(),
     ]
+}
+
+/// A file has one choice, which shows it in Finder.
+fn file_menu_items(path: &Path, theme: &Theme, cx: &mut Context<Workspace>) -> Vec<AnyElement> {
+    let reveal = path.to_path_buf();
+    let item = menu_item(&REVEAL, theme)
+        .on_click(cx.listener(move |this, _, _, cx| this.reveal_from_menu(&reveal, cx)));
+    vec![item.into_any_element()]
 }
 
 /// A transparent cover that closes the menu when pressed.

@@ -46,6 +46,7 @@ It stages and unstages; it never commits, fetches, pulls or pushes.
 - Every file of a new folder is listed on its own.
 - Pick several files with **Cmd+A**, **Shift** (range) or **Cmd** (one by one), in the working tree and in past commits.
   Their diffs are stacked one after another, and you can drag them together.
+- Right-click a file in the Staged or Unstaged list, or in a past commit, for Reveal in Finder.
 - Untracked and conflicted files can only be staged as a whole.
 - A staged rename shows only the lines that changed, and unstaging lines of it keeps the rename.
 

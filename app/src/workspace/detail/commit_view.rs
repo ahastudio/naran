@@ -109,7 +109,10 @@ impl Workspace {
         };
         range
             .filter_map(|index| files.get(index))
-            .map(|file| commit_file_row(file, background(file), theme, cx))
+            .map(|file| {
+                let row = commit_file_row(file, background(file), theme, cx);
+                self.with_file_menu(row, &file.path, cx).into_any_element()
+            })
             .collect()
     }
 
@@ -155,7 +158,7 @@ fn commit_file_row(
     background: Option<Hsla>,
     theme: &Theme,
     cx: &mut Context<Workspace>,
-) -> AnyElement {
+) -> Stateful<Div> {
     let (path, hover) = (file.path.clone(), theme.hover);
     let target = path.clone();
     div()
@@ -175,7 +178,6 @@ fn commit_file_row(
         }))
         .child(status_badge(badge_letter(file.status), theme))
         .child(div().flex_1().min_w(px(0.)).truncate().child(path))
-        .into_any_element()
 }
 
 pub(super) fn badge_letter(status: char) -> char {
